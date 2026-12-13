@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-label="Abstract blue landscape">
+  <rect width="640" height="320" fill="#d5e9f8"/>
+  <circle cx="510" cy="80" r="39" fill="#f4c76a"/>
+  <path d="M0 245 170 95 310 235 420 150 640 280V320H0Z" fill="#4c8db6"/>
+  <path d="M0 280 190 185 360 270 510 210 640 270V320H0Z" fill="#245b80"/>
+</svg>

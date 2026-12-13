@@ -1,0 +1,25 @@
+---
+import Counter from './Counter';
+---
+
+<section aria-labelledby="hydration-title">
+  <h2 id="hydration-title">Hydration timing</h2>
+  <div class="grid">
+    <div><h3>Load</h3><Counter label="Load counter" client:load /></div>
+    <div><h3>Idle</h3><Counter label="Idle counter" client:idle /></div>
+    <div><h3>Visible</h3><Counter label="Visible counter" client:visible /></div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .grid > div {
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+</style>

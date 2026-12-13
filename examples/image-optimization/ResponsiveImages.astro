@@ -1,0 +1,40 @@
+<section aria-labelledby="image-title">
+  <h2 id="image-title">Responsive images and reserved space</h2>
+  <p>The hero is eager; the image lower on the page is lazy.</p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/hero-640.svg" />
+    <img
+      src="/images/hero-1200.svg"
+      srcset="/images/hero-640.svg 640w, /images/hero-1200.svg 1200w"
+      sizes="(max-width: 640px) 100vw, 800px"
+      width="1200"
+      height="600"
+      alt="Abstract blue landscape used as a hero image example"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </picture>
+  <figure>
+    <img
+      src="/images/hero-640.svg"
+      width="640"
+      height="320"
+      alt="Abstract blue landscape shown again as secondary content"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Secondary image; its space is reserved before loading.</figcaption>
+  </figure>
+</section>
+
+<style>
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+  figure {
+    margin: 3rem 0 0;
+  }
+</style>

@@ -1,0 +1,29 @@
+{
+  "name": "frontend-performance-case-study",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "description": "Real-world Core Web Vitals optimization case study covering React, Astro, JavaScript performance, hydration, rendering, and mobile responsiveness.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "format:check": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.0",
+    "astro": "^5.16.0",
+    "framer-motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "^3.4.0",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^5.8.0"
+  }
+}

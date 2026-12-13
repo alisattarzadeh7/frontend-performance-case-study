@@ -1,0 +1,243 @@
+---
+import DetailsOnDemand from '../../examples/code-splitting/DetailsOnDemand';
+import HydrationChoices from '../../examples/hydration/HydrationChoices.astro';
+import ResponsiveImages from '../../examples/image-optimization/ResponsiveImages.astro';
+import SearchableList from '../../examples/interaction-optimization/SearchableList';
+import RevealCard from '../../examples/animation-performance/RevealCard';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An independently recreated frontend performance case study with measured Core Web Vitals and practical Astro and React examples."
+    />
+    <title>Frontend performance engineering case study</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Engineering case study</p>
+        <h1>Frontend performance for real mobile users</h1>
+        <p class="lead">
+          A production landing-page initiative across Astro, React, TypeScript, and
+          server-side rendering. The measurements below describe one representative page.
+        </p>
+        <nav aria-label="Page sections">
+          <a href="#results">Results</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#examples">Examples</a>
+        </nav>
+      </header>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Verified mobile p75 result</h2>
+        <div class="table-wrap">
+          <table>
+            <caption
+              >Before and after measurements for one representative production page</caption
+            >
+            <thead
+              ><tr
+                ><th scope="col">Metric</th><th scope="col">Before</th><th scope="col"
+                  >After</th
+                ><th scope="col">Change</th></tr
+              ></thead
+            >
+            <tbody>
+              <tr
+                ><th scope="row">LCP</th><td>4.6 s</td><td>1.5 s</td><td>67% lower</td
+                ></tr
+              >
+              <tr
+                ><th scope="row">INP</th><td>822 ms</td><td>180 ms</td><td>78% lower</td
+                ></tr
+              >
+              <tr
+                ><th scope="row">CLS</th><td>0.33</td><td>0.00</td><td>Reduced to 0.00</td
+                ></tr
+              >
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These aggregate changes cannot be attributed to individual optimizations.
+          Similar positive trends were observed across multiple landing pages; exact
+          measurements are not generalized to them.
+        </p>
+      </section>
+
+      <section id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Field trend and evidence limits</h2>
+        <p>
+          The supplied screenshot shows the mobile Core Web Vitals trend through December
+          5, 2026. Visible tooltip values represent selected points, not proof of the
+          complete table above. The crop does not identify its source URL.
+        </p>
+        <img
+          src="/evidence/core-web-vitals-results.png"
+          width="1473"
+          height="601"
+          loading="lazy"
+          alt="Supplied mobile Core Web Vitals chart with LCP, INP and CLS trends"
+        />
+        <p>
+          Public examples: <a href="https://www.alibaba.ir/accommodation/shomal-villa"
+            >accommodation landing page</a
+          > and <a
+            href="https://cruxvis.withgoogle.com/#/?view=cwvsummary&url=https%3A%2F%2Fwww.alibaba.ir%2Fhotel%2Fir-tehran&identifier=url&device=PHONE&periodStart=0&periodEnd=-1&display=p75s"
+            >phone CrUX visualization for a hotel landing page</a
+          >. These are examples; the supplied chart is not assigned to either URL.
+        </p>
+      </section>
+
+      <section id="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Independent implementation examples</h2>
+        <p>
+          These small examples are written for this repository. They illustrate
+          engineering patterns, not the production source or a measured contribution to
+          the results.
+        </p>
+        <article>
+          <h3>Code splitting</h3><p>Load optional UI when requested.</p><DetailsOnDemand
+            client:load
+          />
+        </article>
+        <article><HydrationChoices /></article>
+        <article><ResponsiveImages /></article>
+        <article>
+          <h3>Interaction responsiveness</h3><SearchableList client:load />
+        </article>
+        <article><h3>Animation performance</h3><RevealCard client:visible /></article>
+      </section>
+      <footer>
+        <p>
+          See the repository README and docs for investigation methods, architecture,
+          tradeoffs, and measurement limits.
+        </p>
+        <p>Educational examples recreated independently from professional experience.</p>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  :global(body) {
+    margin: 0;
+    color: #17243b;
+    background: #f7f9fc;
+    font:
+      16px/1.6 system-ui,
+      sans-serif;
+  }
+  :global(button),
+  :global(input) {
+    font: inherit;
+  }
+  :global(button) {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #174b84;
+    border-radius: 0.4rem;
+    color: white;
+    background: #174b84;
+    cursor: pointer;
+  }
+  :global(button:focus-visible),
+  :global(a:focus-visible),
+  :global(input:focus-visible) {
+    outline: 3px solid #e8a23d;
+    outline-offset: 3px;
+  }
+  :global(input) {
+    display: block;
+    width: min(100%, 22rem);
+    padding: 0.5rem;
+    border: 1px solid #64748b;
+    border-radius: 0.4rem;
+  }
+  :global(a) {
+    color: #124e93;
+  }
+  main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 2rem clamp(1rem, 4vw, 3rem);
+  }
+  header {
+    padding: 3rem 0 2rem;
+  }
+  .eyebrow {
+    color: #275b89;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+  }
+  .lead {
+    max-width: 65ch;
+    font-size: 1.2rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  section {
+    margin: 3rem 0;
+  }
+  article {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border: 1px solid #d6deea;
+    border-radius: 0.75rem;
+    background: white;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+  caption {
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  th,
+  td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #ccd6e2;
+    text-align: left;
+  }
+  #evidence img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d6deea;
+  }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ccd6e2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+</style>
